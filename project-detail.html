@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Details | BhupihStudio</title>
+  <link rel="icon" type="image/png" href="72795.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="brand-logo-wrap">
+        <img src="72795.png" alt="BhupihStudio Logo">
+        <div class="brand-logo-fallback">BS</div>
+      </div>
+      <span class="brand-name">Bhupih<span>Studio</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html" class="active">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <a href="contact.html" class="cta-btn">
+      Get in touch
+      <span class="arrow">→</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <main class="detail-container" id="projectDetailRoot">
+    <a href="projects.html" class="back-link">← Wapas Projects par jayein</a>
+
+    <!-- 72796.png: Sirf project detail page ke andar dikhega (click se zoom bhi hoga) -->
+    <div class="detail-banner-frame" id="bannerZoomTrigger" title="Click to zoom full image">
+      <div class="img-slot contain-img">
+        <img src="72796.png" alt="BhupihStudio Portfolio Project Banner">
+        <div class="img-placeholder-ui">
+          <div class="ph-icon">🚀</div>
+          <span class="ph-file">72796.png</span>
+          <span class="ph-hint">Portfolio Owner banner yahan dikhega</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-layout">
+      <article class="detail-main-card">
+        <span class="project-cat" id="dCat">Project Category</span>
+        <h1 id="dTitle">Project Title</h1>
+
+        <h3>Project Overview</h3>
+        <p id="dP1">Project overview yahan load hoga.</p>
+
+        <h3>Design &amp; Features</h3>
+        <p id="dP2">Design approach aur key features yahan load honge.</p>
+
+        <h3>Final Result</h3>
+        <p id="dP3">Result aur client experience ki details yahan dikhengi.</p>
+
+        <div class="detail-preview-box">
+          <div class="img-slot face-top">
+            <img id="dPreviewImg" src="72809.jpg" alt="Selected Project Preview">
+            <div class="img-placeholder-ui">
+              <div class="ph-icon">🖼️</div>
+              <span class="ph-file" id="dPreviewFile">72809.jpg</span>
+              <span class="ph-hint">Is project ki image upload karne par yahan dikhegi</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <aside class="detail-side-card">
+        <h3>Project Details</h3>
+        <ul class="detail-meta-list">
+          <li><span class="label">Client / Type</span><span class="val" id="dClient">—</span></li>
+          <li><span class="label">Delivery Time</span><span class="val" id="dDuration">—</span></li>
+          <li><span class="label">Year</span><span class="val" id="dYear">2026</span></li>
+          <li><span class="label">Studio</span><span class="val">BhupihStudio</span></li>
+        </ul>
+
+        <h3>Tools &amp; Skills</h3>
+        <div class="tag-row" id="dTags"></div>
+
+        <a href="contact.html" class="btn-neon" style="width:100%; justify-content:center;">Order Similar Project →</a>
+      </aside>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightboxModal">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Full Banner Preview">
+  </div>
+
+  <footer>
+    <span>© 2026 <strong>BhupihStudio</strong> — Designed by Bhupendra</span>
+    <span>Click banner image to preview full size</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
