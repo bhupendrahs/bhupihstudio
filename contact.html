@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | BhupihStudio</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="brand-logo-wrap">
+        <img src="logo.png" alt="BhupihStudio Logo">
+        <div class="brand-logo-fallback">BS</div>
+      </div>
+      <span class="brand-name">Bhupih<span>Studio</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+
+    <a href="contact.html" class="cta-btn">
+      Get in touch
+      <span class="arrow">→</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <section class="page-hero">
+    <span class="section-tag">Let's Connect</span>
+    <h1>Start Your <span class="grad-text">Project</span></h1>
+    <p>
+      Apni website, wedding invitation, logo ya YouTube thumbnail banwane ke liye neeche form bharein
+      ya direct contact details par sampark karein.
+    </p>
+  </section>
+
+  <section class="two-col-section">
+    <div class="glass-box">
+      <h3>Message Bhejein</h3>
+      <form class="contact-form" id="contactForm">
+        <div>
+          <label for="cName">Aapka Naam</label>
+          <input type="text" id="cName" placeholder="Jaise: Rahul Sharma" required>
+        </div>
+        <div>
+          <label for="cPhone">Phone / WhatsApp</label>
+          <input type="tel" id="cPhone" placeholder="+91 9XXXXXXXXX" required>
+        </div>
+        <div>
+          <label for="cService">Kya banwana hai?</label>
+          <select id="cService">
+            <option>Business / Cab Booking Website</option>
+            <option>Portfolio Website</option>
+            <option>Digital Wedding / Video Invitation</option>
+            <option>Logo / Poster Design</option>
+            <option>YouTube Thumbnails</option>
+          </select>
+        </div>
+        <div>
+          <label for="cMsg">Project Details</label>
+          <textarea id="cMsg" placeholder="Apni requirement short mein likhein..."></textarea>
+        </div>
+        <button type="submit" class="btn-neon" style="align-self:flex-start;">Send Request →</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+
+    <div class="glass-box">
+      <h3>Direct Contact</h3>
+      <p>In details mein apna asli WhatsApp number, email aur Instagram ID update kar dein:</p>
+      <div class="contact-cards">
+        <div class="contact-item">
+          <strong>Email</strong>
+          <a href="mailto:aapka-email@gmail.com">aapka-email@gmail.com (apni Gmail dal dein)</a>
+        </div>
+        <div class="contact-item">
+          <strong>WhatsApp / Call</strong>
+          <span>+91 XXXXX XXXXX (contact.html mein apna number dal dein)</span>
+        </div>
+        <div class="contact-item">
+          <strong>Instagram</strong>
+          <span>@bhupihstudio (apna handle update karein)</span>
+        </div>
+        <div class="contact-item">
+          <strong>Studio</strong>
+          <span>BhupihStudio — Creative Web &amp; Graphic Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 <strong>BhupihStudio</strong> — Designed by Bhupendra</span>
+    <span>Let's build something amazing together</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
