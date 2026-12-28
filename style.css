@@ -1582,3 +1582,144 @@ footer strong {
     padding: 9px 13px;
   }
 }
+/* === BhupihStudio YouTube Player === */
+.bh-yt-wrapper {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 720px;
+  margin: 18px auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.bh-yt-card {
+  background: #0d1018;
+  border: 1.5px solid #fb923c;
+  border-radius: 16px;
+  padding: 14px;
+  box-sizing: border-box;
+  box-shadow: 0 0 18px rgba(251, 146, 60, 0.38), inset 0 0 10px rgba(251, 146, 60, 0.08);
+}
+
+.bh-yt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.bh-yt-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.bh-yt-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.bh-yt-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.bh-yt-screen iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.bh-yt-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+  background: radial-gradient(circle at center, #1d1530 0%, #07090f 100%);
+}
+
+.bh-yt-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bh-yt-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 146, 60, 0.6);
+  background: #07090f;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.bh-yt-input::placeholder {
+  color: #8b95a5;
+}
+
+.bh-yt-btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.bh-yt-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.bh-yt-play {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+}
+
+.bh-yt-clear {
+  background: #1f2937;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.bh-yt-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #a8b2c1;
+  line-height: 1.45;
+}
+
+.bh-yt-note.bh-yt-error {
+  color: #f87171;
+}
+
+@media (max-width: 480px) {
+  .bh-yt-controls {
+    flex-direction: column;
+  }
+  .bh-yt-btn-group .bh-yt-btn {
+    flex: 1;
+  }
+}
