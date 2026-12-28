@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movies &amp; Anime Hub | BhupihStudio</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-93XM7CN246"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-93XM7CN246');
+  </script>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="brand">
+      <div class="brand-logo-wrap">
+        <img src="logo.jpg" alt="BhupihStudio Logo">
+        <div class="brand-logo-fallback">BS</div>
+      </div>
+      <span class="brand-name">Bhupih<span>Studio</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="other.html" class="active">Other</a></li>
+    </ul>
+
+    <a href="contact.html" class="cta-btn">
+      Get in touch
+      <span class="arrow">→</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <main class="bh-mov-page">
+    <a href="other.html" class="back-link">← Wapas Other par jayein</a>
+
+    <section class="bh-mov-hero">
+      <span class="section-tag">100% Legal Streaming Hub</span>
+      <h1>Watch Movies, <span class="grad-text">Anime &amp; OTT</span></h1>
+      <p>
+        Kisi bhi free movie ya anime card par tap karein — video seedha isi website ke player mein
+        <strong>-30s / -10s / Play-Pause / +10s / +30s</strong> controls ke saath khulega.
+        Play karne se pehle neeche left side se <strong>Music OFF</strong> kar lena.
+      </p>
+    </section>
+
+    <!-- Search + Category Filters -->
+    <div class="bh-mov-toolbar">
+      <input
+        id="bhMovSearch"
+        class="bh-mov-search"
+        type="search"
+        placeholder="Movie, anime ya actor ka naam search karein...">
+
+      <div class="bh-mov-filters" id="bhMovFilters">
+        <button class="bh-mov-chip active" type="button" data-cat="all">All</button>
+        <button class="bh-mov-chip" type="button" data-cat="classic">Classic Bollywood</button>
+        <button class="bh-mov-chip" type="button" data-cat="new">New Bollywood</button>
+        <button class="bh-mov-chip" type="button" data-cat="south">South Hindi Dub</button>
+        <button class="bh-mov-chip" type="button" data-cat="anime">Anime (Hindi Dub)</button>
+      </div>
+    </div>
+
+    <div class="bh-mov-section-head">
+      <h2>Watch Free Inside Website <span class="grad-text-bp">(Official Sources)</span></h2>
+      <span id="bhMovCount" class="bh-mov-count">12 Titles</span>
+    </div>
+
+    <div class="bh-mov-grid" id="bhMovGrid"></div>
+    <p id="bhMovEmpty" class="bh-mov-empty" style="display:none;">
+      Is search ya filter ke liye koi movie nahi mili. Dusra naam try karein.
+    </p>
+
+    <!-- Official OTT Platforms Section -->
+    <section class="bh-ott-section">
+      <div class="bh-mov-section-head">
+        <h2>Official OTT Platforms <span class="grad-text">(Netflix &amp; Prime Video)</span></h2>
+      </div>
+      <p class="bh-ott-note">
+        Licensing aur DRM security ki wajah se Netflix aur Prime Video apni movies kisi doosri website ke andar
+        embed karne ki permission nahi dete — in buttons se seedha unka official app ya website khulega.
+      </p>
+
+      <div class="bh-ott-grid">
+        <a href="https://www.netflix.com/in/" target="_blank" rel="noopener noreferrer" class="bh-ott-card bh-ott-netflix">
+          <div class="bh-ott-badge">NETFLIX</div>
+          <h3>Netflix India</h3>
+          <p>Latest Bollywood releases, original web series aur global movies apne official Netflix account par dekhein.</p>
+          <span class="bh-ott-link">Open Official Netflix ↗</span>
+        </a>
+
+        <a href="https://www.primevideo.com/" target="_blank" rel="noopener noreferrer" class="bh-ott-card bh-ott-prime">
+          <div class="bh-ott-badge">PRIME VIDEO</div>
+          <h3>Amazon Prime Video</h3>
+          <p>Hindi movies, web series, South blockbusters aur international shows official Prime Video par stream karein.</p>
+          <span class="bh-ott-link">Open Official Prime Video ↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="bh-ott-card bh-ott-youtube">
+          <div class="bh-ott-badge">YOUTUBE</div>
+          <h3>YouTube Free Cinema</h3>
+          <p>Official studios (Rajshri, Shemaroo, Goldmines, Ultra, Muse India) ki free library YouTube par explore karein.</p>
+          <span class="bh-ott-link">Open Official YouTube ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="bh-mov-disclaimer">
+      <strong>Legal Disclaimer:</strong> BhupihStudio koi bhi pirated movie file host ya distribute nahi karta.
+      Upar diye gaye videos official YouTube channels ke embedded players se chalte hain aur unke sabhi rights
+      respective owners ke paas surakshit hain. Agar kisi owner ne website embedding band ya region-restrict rakha ho,
+      to player se seedha official YouTube page par dekha ja sakta hai.
+    </div>
+  </main>
+
+  <!-- In-Site Movie Player Modal -->
+  <div class="bh-mov-modal" id="bhMovModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="bh-mov-dialog">
+      <div class="bh-mov-modal-head">
+        <div>
+          <h3 id="bhMovModalTitle">Movie Title</h3>
+          <span id="bhMovModalMeta">Official Channel</span>
+        </div>
+        <button id="bhMovClose" class="bh-mov-close" type="button" aria-label="Close Player">✕</button>
+      </div>
+
+      <div class="bh-mov-stage">
+        <div id="bhMovYtHost"></div>
+        <iframe
+          id="bhMovFallbackFrame"
+          style="display:none;"
+          title="Movie Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <div id="bhMovError" class="bh-mov-error" style="display:none;">
+        <p>Is video ke owner ne website embed band ya region-restrict rakha ho sakta hai — neeche button se seedha YouTube par play karein.</p>
+        <a id="bhMovExtLink" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="btn-neon">YouTube par kholo ↗</a>
+      </div>
+
+      <div class="bh-mov-controls" id="bhMovControlsBar">
+        <div class="bh-mov-seek-row">
+          <span id="bhMovCurTime">0:00</span>
+          <input type="range" id="bhMovSeek" min="0" max="100" value="0" step="1" aria-label="Seek timeline">
+          <span id="bhMovDurTime">0:00</span>
+        </div>
+
+        <div class="bh-mov-btn-row">
+          <button class="bh-ctrl-btn" type="button" data-seek="-30">↺ -30s</button>
+          <button class="bh-ctrl-btn" type="button" data-seek="-10">« -10s</button>
+          <button class="bh-ctrl-btn bh-ctrl-main" id="bhMovPlayPause" type="button">Pause / Play</button>
+          <button class="bh-ctrl-btn" type="button" data-seek="10">+10s »</button>
+          <button class="bh-ctrl-btn" type="button" data-seek="30">+30s ↻</button>
+          <a id="bhMovOpenYt" class="bh-ctrl-yt" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        </div>
+
+        <p class="bh-mov-tip">
+          Tip: Mobile par agar video turant start na ho, to beech wale YouTube Play icon par ek baar tap karein.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 <strong>BhupihStudio</strong> — Bhupendra • Rajasthan, India</span>
+    <div class="footer-links">
+      <a href="https://wa.me/919509432692" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="mailto:bhupendra.official@gmail.com">Gmail</a>
+      <a href="https://www.instagram.com/bhupihstudio" target="_blank" rel="noopener">Instagram</a>
+      <a href="contact.html#google-map">Location</a>
+    </div>
+  </footer>
+
+  <!-- Existing navbar/music/tap script (unchanged) -->
+  <script src="script.js?v=3"></script>
+
+  <!-- Dedicated Movies Hub & In-Site Seek Player -->
+  <script>
+    (function () {
+      const BH_MOVIES = [
+        {
+          id: "dn9XCuaalzM",
+          title: "Bidaai (1974)",
+          cat: "classic",
+          badge: "Classic • 1974",
+          duration: "2h 24m",
+          source: "Rajshri Official",
+          cast: "Jeetendra, Leena Chandavarkar, Madan Puri",
+          desc: "Parivaar ke rishton aur maa ke tyag par aadharit superhit classic Hindi family drama."
+        },
+        {
+          id: "ac4CD1VwdhA",
+          title: "Izzat Ki Roti (1993)",
+          cat: "classic",
+          badge: "90s • 1993",
+          duration: "2h 28m",
+          source: "Ultra Movie Parlour",
+          cast: "Sunny Deol, Rishi Kapoor, Juhi Chawla",
+          desc: "Do bhaiyon ke pyaar, action, romance aur parivarik moolyon ki 90s Bollywood entertainer."
+        },
+        {
+          id: "zJKmjDpKvCE",
+          title: "Aandhi (1975)",
+          cat: "classic",
+          badge: "Classic • 1975",
+          duration: "2h 18m",
+          source: "Ultra Movie Parlour",
+          cast: "Sanjeev Kumar, Suchitra Sen",
+          desc: "Gulzar ke nirdeshan aur R. D. Burman ke evergreen geeton wali emotional political drama."
+        },
+        {
+          id: "EJMzac_LgRY",
+          title: "DJ (Hindi Dubbed)",
+          cat: "south",
+          badge: "Action Comedy",
+          duration: "1h 56m",
+          source: "Goldmines Official",
+          cast: "Allu Arjun, Pooja Hegde",
+          desc: "Ek undercover officer ki stylish action, comedy aur romance se bhari blockbuster film."
+        },
+        {
+          id: "c6SJid71K20",
+          title: "Mass (Hindi Dubbed)",
+          cat: "south",
+          badge: "Action Drama",
+          duration: "2h 01m",
+          source: "Goldmines Official",
+          cast: "Nagarjuna, Jyothika, Charmy Kaur",
+          desc: "Mafia don ke khilaf badle ki high-voltage action aur emotion wali popular movie."
+        },
+        {
+          id: "29-HE8Fe-qc",
+          title: "Theri (Hindi Dubbed)",
+          cat: "south",
+          badge: "Action Thriller",
+          duration: "1h 59m",
+          source: "GoldminesAction",
+          cast: "Vijay, Samantha Ruth Prabhu, Amy Jackson",
+          desc: "Ek former police officer jo apni beti ki hifazat ke liye apna past phir saamne laata hai."
+        },
+        {
+          id: "_2sFjMj_eeU",
+          title: "Cuttputlli (2022)",
+          cat: "new",
+          badge: "Bollywood • 2022",
+          duration: "2h 07m",
+          source: "Shemaroo 2000s Movies",
+          cast: "Akshay Kumar, Rakul Preet Singh",
+          desc: "Himachal ki pahadiyon mein ghoomti ek gripping psychological crime thriller."
+        },
+        {
+          id: "wDie5I6OmI4",
+          title: "Badhaai Ho (2018)",
+          cat: "new",
+          badge: "Bollywood • 2018",
+          duration: "1h 58m",
+          source: "Shemaroo Movies",
+          cast: "Ayushmann Khurrana, Sanya Malhotra, Neena Gupta",
+          desc: "Hasi-mazak aur family emotions se bhari hit Hindi comedy-drama film."
+        },
+        {
+          id: "jSeXcj5y3Ao",
+          title: "The God of High School — Ep 01",
+          cat: "anime",
+          badge: "Anime • Hindi Dub",
+          duration: "23m",
+          source: "Muse India Official",
+          cast: "Official Free Episode 01",
+          desc: "High school fighters ke dhamakedar martial-arts tournament ki Hindi-dub shuruat."
+        },
+        {
+          id: "wEhnJXEsgH8",
+          title: "Assassination Classroom — Ep 01",
+          cat: "anime",
+          badge: "Anime • Hindi Dub",
+          duration: "22m",
+          source: "Muse India Official",
+          cast: "Official Free Episode 01",
+          desc: "Ek super-fast alien teacher aur Class 3-E ki popular action-comedy anime series."
+        },
+        {
+          id: "rLubaxQs8_g",
+          title: "My Unique Skill Makes Me OP at Lv.1 — Ep 01",
+          cat: "anime",
+          badge: "Anime • Hindi Dub",
+          duration: "23m",
+          source: "Muse India Official",
+          cast: "Official Free Episode 01",
+          desc: "Fantasy world mein ek unusual drop skill ke saath adventure ki Hindi-dub Episode 01."
+        },
+        {
+          id: "ilz-CHVwZoI",
+          title: "Rent-A-Girlfriend — Ep 01",
+          cat: "anime",
+          badge: "Anime • Hindi Dub",
+          duration: "24m",
+          source: "Muse India Official",
+          cast: "Official Free Episode 01",
+          desc: "Breakup ke baad shuru hui ek hilarious modern rom-com anime ki Hindi-dub Episode 01."
+        }
+      ];
+
+      const grid = document.getElementById("bhMovGrid");
+      const emptyMsg = document.getElementById("bhMovEmpty");
+      const countEl = document.getElementById("bhMovCount");
+      const searchInput = document.getElementById("bhMovSearch");
+      const filterBtns = Array.from(document.querySelectorAll(".bh-mov-chip"));
+
+      const modal = document.getElementById("bhMovModal");
+      const modalTitle = document.getElementById("bhMovModalTitle");
+      const modalMeta = document.getElementById("bhMovModalMeta");
+      const closeBtn = document.getElementById("bhMovClose");
+      const ytHost = document.getElementById("bhMovYtHost");
+      const fallbackFrame = document.getElementById("bhMovFallbackFrame");
+      const errorBox = document.getElementById("bhMovError");
+      const extLink = document.getElementById("bhMovExtLink");
+      const openYtLink = document.getElementById("bhMovOpenYt");
+      const controlsBar = document.getElementById("bhMovControlsBar");
+
+      const curTimeEl = document.getElementById("bhMovCurTime");
+      const durTimeEl = document.getElementById("bhMovDurTime");
+      const seekEl = document.getElementById("bhMovSeek");
+      const playPauseBtn = document.getElementById("bhMovPlayPause");
+      const seekBtns = Array.from(document.querySelectorAll("[data-seek]"));
+
+      let activeCat = "all";
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytApiRequested = false;
+      let pendingMovie = null;
+      let fallbackTimer = null;
+      let syncTimer = null;
+      let isSeeking = false;
+      let currentMovieId = "";
+
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return "0:00";
+        const total = Math.floor(sec);
+        const h = Math.floor(total / 3600);
+        const m = Math.floor((total % 3600) / 60);
+        const s = total % 60;
+        const mm = h > 0 ? String(m).padStart(2, "0") : String(m);
+        const ss = String(s).padStart(2, "0");
+        return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+      }
+
+      function renderCards() {
+        const q = (searchInput.value || "").trim().toLowerCase();
+        const filtered = BH_MOVIES.filter(function (m) {
+          const catOk = activeCat === "all" || m.cat === activeCat;
+          if (!catOk) return false;
+          if (!q) return true;
+          const hay = (m.title + " " + m.cast + " " + m.source + " " + m.badge + " " + m.desc).toLowerCase();
+          return hay.includes(q);
+        });
+
+        grid.innerHTML = "";
+        countEl.textContent = filtered.length + (filtered.length === 1 ? " Title" : " Titles");
+        emptyMsg.style.display = filtered.length === 0 ? "block" : "none";
+
+        filtered.forEach(function (movie) {
+          const card = document.createElement("article");
+          card.className = "bh-mov-card";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-label", "Play " + movie.title);
+
+          const thumbWrap = document.createElement("div");
+          thumbWrap.className = "bh-mov-thumb";
+
+          const img = document.createElement("img");
+          img.src = "https://i.ytimg.com/vi/" + movie.id + "/hqdefault.jpg";
+          img.alt = movie.title;
+          img.loading = "lazy";
+          img.onerror = function () {
+            img.style.display = "none";
+          };
+
+          const playOverlay = document.createElement("div");
+          playOverlay.className = "bh-mov-play-overlay";
+          playOverlay.innerHTML = "<span>▶</span>";
+
+          const durBadge = document.createElement("span");
+          durBadge.className = "bh-mov-dur";
+          durBadge.textContent = movie.duration;
+
+          const catBadge = document.createElement("span");
+          catBadge.className = "bh-mov-cat-pill cat-" + movie.cat;
+          catBadge.textContent = movie.badge;
+
+          thumbWrap.appendChild(img);
+          thumbWrap.appendChild(catBadge);
+          thumbWrap.appendChild(durBadge);
+          thumbWrap.appendChild(playOverlay);
+
+          const body = document.createElement("div");
+          body.className = "bh-mov-body";
+
+          const h3 = document.createElement("h3");
+          h3.textContent = movie.title;
+
+          const cast = document.createElement("div");
+          cast.className = "bh-mov-cast";
+          cast.textContent = movie.cast;
+
+          const desc = document.createElement("p");
+          desc.textContent = movie.desc;
+
+          const foot = document.createElement("div");
+          foot.className = "bh-mov-foot";
+
+          const src = document.createElement("span");
+          src.className = "bh-mov-source";
+          src.textContent = movie.source;
+
+          const cta = document.createElement("span");
+          cta.className = "bh-mov-watch-link";
+          cta.textContent = "Watch Here ▶";
+
+          foot.appendChild(src);
+          foot.appendChild(cta);
+
+          body.appendChild(h3);
+          body.appendChild(cast);
+          body.appendChild(desc);
+          body.appendChild(foot);
+
+          card.appendChild(thumbWrap);
+          card.appendChild(body);
+
+          card.addEventListener("click", function () {
+            openMovie(movie);
+          });
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openMovie(movie);
+            }
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function stopSync() {
+        if (syncTimer) {
+          clearInterval(syncTimer);
+          syncTimer = null;
+        }
+      }
+
+      function startSync() {
+        stopSync();
+        syncTimer = setInterval(function () {
+          if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function" || isSeeking) return;
+          try {
+            const cur = ytPlayer.getCurrentTime() || 0;
+            const dur = ytPlayer.getDuration() || 0;
+            curTimeEl.textContent = formatTime(cur);
+            durTimeEl.textContent = formatTime(dur);
+            if (dur > 0) {
+              seekEl.max = Math.floor(dur);
+              seekEl.value = Math.min(Math.floor(cur), Math.floor(dur));
+            }
+            if (typeof ytPlayer.getPlayerState === "function" && window.YT) {
+              const st = ytPlayer.getPlayerState();
+              playPauseBtn.textContent = st === YT.PlayerState.PLAYING ? "⏸ Pause" : "▶ Play";
+            }
+          } catch (e) {}
+        }, 500);
+      }
+
+      function showFallbackIframe(movie) {
+        ytHost.style.display = "none";
+        fallbackFrame.style.display = "block";
+        fallbackFrame.src = "https://www.youtube.com/embed/" + movie.id + "?autoplay=1&rel=0&playsinline=1";
+        controlsBar.classList.add("is-fallback");
+      }
+
+      function createOrLoadPlayer(movie) {
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        fallbackFrame.style.display = "none";
+        fallbackFrame.removeAttribute("src");
+        ytHost.style.display = "block";
+        controlsBar.classList.remove("is-fallback");
+        errorBox.style.display = "none";
+
+        if (ytPlayer && typeof ytPlayer.loadVideoById === "function") {
+          ytPlayer.loadVideoById(movie.id);
+          startSync();
+          return;
+        }
+
+        const pVars = {
+          autoplay: 1,
+          rel: 0,
+          playsinline: 1,
+          modestbranding: 1
+        };
+        if (window.location.protocol === "https:" || window.location.protocol === "http:") {
+          pVars.origin = window.location.origin;
+        }
+
+        ytPlayer = new YT.Player("bhMovYtHost", {
+          height: "100%",
+          width: "100%",
+          videoId: movie.id,
+          playerVars: pVars,
+          events: {
+            onReady: function (e) {
+              try { e.target.playVideo(); } catch (err) {}
+              startSync();
+            },
+            onStateChange: function (e) {
+              if (window.YT) {
+                playPauseBtn.textContent = e.data === YT.PlayerState.PLAYING ? "⏸ Pause" : "▶ Play";
+              }
+            },
+            onError: function () {
+              errorBox.style.display = "flex";
+              stopSync();
+            }
+          }
+        });
+      }
+
+      function loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+          ytReady = true;
+          return;
+        }
+        if (ytApiRequested) return;
+        ytApiRequested = true;
+
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = function () {
+          ytReady = true;
+          if (typeof prevReady === "function") {
+            try { prevReady(); } catch (e) {}
+          }
+          if (pendingMovie && modal.classList.contains("open")) {
+            const m = pendingMovie;
+            pendingMovie = null;
+            createOrLoadPlayer(m);
+          }
+        };
+
+        const tag = document.createElement("script");
+        tag.src = "https://www.youtube.com/iframe_api";
+        document.head.appendChild(tag);
+      }
+
+      function openMovie(movie) {
+        currentMovieId = movie.id;
+        const watchUrl = "https://www.youtube.com/watch?v=" + movie.id;
+
+        modalTitle.textContent = movie.title;
+        modalMeta.textContent = movie.source + " • " + movie.duration;
+        extLink.href = watchUrl;
+        openYtLink.href = watchUrl;
+        curTimeEl.textContent = "0:00";
+        durTimeEl.textContent = "0:00";
+        seekEl.value = 0;
+        errorBox.style.display = "none";
+        playPauseBtn.textContent = "⏸ Pause";
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+
+        loadYouTubeAPI();
+
+        if (ytReady && window.YT && window.YT.Player) {
+          createOrLoadPlayer(movie);
+        } else {
+          pendingMovie = movie;
+          if (fallbackTimer) clearTimeout(fallbackTimer);
+          fallbackTimer = setTimeout(function () {
+            if (!ytReady && modal.classList.contains("open") && currentMovieId === movie.id) {
+              showFallbackIframe(movie);
+            }
+          }, 3500);
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        pendingMovie = null;
+        if (fallbackTimer) {
+          clearTimeout(fallbackTimer);
+          fallbackTimer = null;
+        }
+        stopSync();
+        if (ytPlayer && typeof ytPlayer.stopVideo === "function") {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        }
+        fallbackFrame.removeAttribute("src");
+        fallbackFrame.style.display = "none";
+      }
+
+      seekBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+          const delta = Number(btn.getAttribute("data-seek") || 0);
+          const cur = ytPlayer.getCurrentTime() || 0;
+          const dur = ytPlayer.getDuration() || 0;
+          let target = Math.max(0, cur + delta);
+          if (dur > 0) target = Math.min(dur, target);
+          ytPlayer.seekTo(target, true);
+          curTimeEl.textContent = formatTime(target);
+          seekEl.value = Math.floor(target);
+        });
+      });
+
+      playPauseBtn.addEventListener("click", function () {
+        if (!ytPlayer || typeof ytPlayer.getPlayerState !== "function" || !window.YT) return;
+        const st = ytPlayer.getPlayerState();
+        if (st === YT.PlayerState.PLAYING) {
+          ytPlayer.pauseVideo();
+        } else {
+          ytPlayer.playVideo();
+        }
+      });
+
+      seekEl.addEventListener("input", function () {
+        isSeeking = true;
+        curTimeEl.textContent = formatTime(Number(seekEl.value || 0));
+      });
+
+      seekEl.addEventListener("change", function () {
+        if (ytPlayer && typeof ytPlayer.seekTo === "function") {
+          ytPlayer.seekTo(Number(seekEl.value || 0), true);
+        }
+        isSeeking = false;
+      });
+
+      closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closeModal();
+        }
+      });
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          activeCat = btn.getAttribute("data-cat") || "all";
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener("input", renderCards);
+
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
