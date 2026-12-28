@@ -697,3 +697,144 @@ if (contactForm && formStatus) {
     }
   });
 })();
+/* === BhupihStudio Winter Snowfall Effect (No Image) === */
+(function () {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  function initWinterSnow() {
+    if (document.getElementById("bh-winter-snow")) return;
+
+    const canvas = document.createElement("canvas");
+    canvas.id = "bh-winter-snow";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.style.position = "fixed";
+    canvas.style.top = "0";
+    canvas.style.left = "0";
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.pointerEvents = "none";
+    canvas.style.zIndex = "50";
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let lastWidth = 0;
+    let flakes = [];
+    let rafId = null;
+
+    const colors = [
+      "rgba(255, 255, 255, 0.78)",
+      "rgba(186, 230, 253, 0.7)",
+      "rgba(103, 232, 249, 0.55)"
+    ];
+
+    function resizeCanvas() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+
+    function createFlake(startTop) {
+      return {
+        x: Math.random() * width,
+        y: startTop ? -10 - Math.random() * 20 : Math.random() * height,
+        r: Math.random() * 2.2 + 1.0,
+        speedY: Math.random() * 1.05 + 0.45,
+        speedX: (Math.random() - 0.5) * 0.45,
+        drift: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function initFlakes() {
+      const count = width < 600 ? 30 : 52;
+      flakes = [];
+      for (let i = 0; i < count; i++) {
+        flakes.push(createFlake(false));
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.drift += 0.015;
+        f.y += f.speedY;
+        f.x += f.speedX + Math.sin(f.drift) * 0.32;
+
+        if (f.y > height + 10) {
+          flakes[i] = createFlake(true);
+          continue;
+        }
+        if (f.x > width + 10) f.x = -10;
+        if (f.x < -10) f.x = width + 10;
+
+        if (f.r > 2.2) {
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+          ctx.fill();
+        }
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = f.color;
+        ctx.fill();
+      }
+
+      rafId = requestAnimationFrame(draw);
+    }
+
+    function stopAnimation() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function startAnimation() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(draw);
+      }
+    }
+
+    resizeCanvas();
+    lastWidth = width;
+    initFlakes();
+    startAnimation();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        const widthChanged = Math.abs(window.innerWidth - lastWidth) > 30;
+        resizeCanvas();
+        if (widthChanged) {
+          lastWidth = window.innerWidth;
+          initFlakes();
+        }
+      }, 200);
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        stopAnimation();
+      } else {
+        startAnimation();
+      }
+    });
+  }
+
+  if (document.body) {
+    initWinterSnow();
+  } else {
+    document.addEventListener("DOMContentLoaded", initWinterSnow);
+  }
+})();
