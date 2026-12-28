@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Editing &amp; AI Studio | BhupihStudio</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-93XM7CN246"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-93XM7CN246');
+  </script>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=Inter:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css?v=1">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="st-topbar">
+    <div class="st-brand-group">
+      <a href="other.html" class="st-back-btn" title="Back to Other">← Other</a>
+      <a href="index.html" class="st-brand">
+        <img src="logo.jpg" alt="BhupihStudio" onerror="this.style.display='none'">
+        <span>Bhupih<strong>Studio</strong></span>
+      </a>
+    </div>
+
+    <!-- Editor Toolbar (hidden on dashboard) -->
+    <div class="st-editor-actions" id="stEditorActions" hidden>
+      <button type="button" class="st-icon-btn" id="stBtnDashboard" title="Templates Dashboard">⊞ Hub</button>
+      <button type="button" class="st-icon-btn" id="stBtnUndo" title="Undo" disabled>↶</button>
+      <button type="button" class="st-icon-btn" id="stBtnRedo" title="Redo" disabled>↷</button>
+      <div class="st-zoom-box">
+        <button type="button" class="st-icon-btn" id="stBtnZoomOut" title="Zoom Out">−</button>
+        <span id="stZoomLabel">Fit</span>
+        <button type="button" class="st-icon-btn" id="stBtnZoomIn" title="Zoom In">+</button>
+      </div>
+      <button type="button" class="st-icon-btn" id="stBtnSaveDraft" title="Save Draft Locally">💾 Save</button>
+      <button type="button" class="st-icon-btn" id="stBtnPreview" title="Preview">👁</button>
+      <div class="st-export-wrap">
+        <select id="stExportFormat" aria-label="Export format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPG</option>
+          <option value="webp">WebP</option>
+        </select>
+        <button type="button" class="st-primary-btn" id="stBtnDownload">Download 1080p</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Bar -->
+  <div id="stToast" class="st-toast" role="status" aria-live="polite"></div>
+
+  <!-- VIEW 1: CREATIVE STUDIO DASHBOARD -->
+  <main id="stDashboard" class="st-dashboard">
+    <section class="st-dash-hero">
+      <span class="st-tag">100% Free Browser Canvas • No Login</span>
+      <h1>Creative <span>Photo &amp; AI Studio</span></h1>
+      <p>
+        Shadi card, birthday invite, festival poster, business offer, Instagram post/story ya YouTube thumbnail —
+        template chuno, apni photo lagao, Hindi/English text edit karo aur full 1080p mein download karo.
+      </p>
+      <div class="st-dash-hero-btns">
+        <button type="button" class="st-primary-btn st-btn-lg" id="stOpenBlankEditor">Blank Photo Editor Kholo →</button>
+        <button type="button" class="st-outline-btn st-btn-lg" id="stOpenSavedDraft">Saved Draft Load Karo</button>
+        <button type="button" class="st-outline-btn st-btn-lg" id="stOpenAiDirect">AI Tools Status</button>
+      </div>
+    </section>
+
+    <section class="st-dash-section">
+      <h2>Choose a Studio Category</h2>
+      <div class="st-cat-grid">
+        <button type="button" class="st-cat-card" data-launch="photo">
+          <span class="st-cat-icon">🖼️</span>
+          <strong>Photo Editor</strong>
+          <small>Crop, rotate, filters, layers &amp; 1080p export</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="wedding">
+          <span class="st-cat-icon">💍</span>
+          <strong>Wedding Invitation</strong>
+          <small>Shubh Vivah &amp; Engagement photo cards</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="birthday">
+          <span class="st-cat-icon">🎂</span>
+          <strong>Birthday Invitation</strong>
+          <small>Photo frame &amp; neon birthday templates</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="anniversary">
+          <span class="st-cat-icon">❤️</span>
+          <strong>Anniversary Card</strong>
+          <small>Elegant couple portrait frame card</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="festival">
+          <span class="st-cat-icon">🪔</span>
+          <strong>Festival Poster Maker</strong>
+          <small>Greeting posters with custom photo</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="business">
+          <span class="st-cat-icon">🛍️</span>
+          <strong>Business Poster Maker</strong>
+          <small>Offer banners &amp; WhatsApp promo cards</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="social-post">
+          <span class="st-cat-icon">📱</span>
+          <strong>Instagram Post Maker</strong>
+          <small>1080×1080 square social cards</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="social-story">
+          <span class="st-cat-icon">📲</span>
+          <strong>Instagram Story Maker</strong>
+          <small>1080×1920 vertical story layouts</small>
+        </button>
+        <button type="button" class="st-cat-card" data-launch="youtube">
+          <span class="st-cat-icon">▶️</span>
+          <strong>YouTube Thumbnail</strong>
+          <small>1280×720 bold creator thumbnails</small>
+        </button>
+        <button type="button" class="st-cat-card st-cat-ai" data-launch="ai">
+          <span class="st-cat-icon">✦</span>
+          <strong>AI Creative Tools</strong>
+          <small>Safe backend setup (no fake AI)</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="st-dash-section">
+      <div class="st-dash-head-row">
+        <h2>Ready-Made Editable Templates</h2>
+        <div class="st-dash-filter-row" id="stDashFilters">
+          <button type="button" class="st-chip active" data-dcat="all">All</button>
+          <button type="button" class="st-chip" data-dcat="wedding">Wedding</button>
+          <button type="button" class="st-chip" data-dcat="birthday">Birthday</button>
+          <button type="button" class="st-chip" data-dcat="festival">Festival</button>
+          <button type="button" class="st-chip" data-dcat="business">Business</button>
+          <button type="button" class="st-chip" data-dcat="social">Social</button>
+          <button type="button" class="st-chip" data-dcat="youtube">Thumbnail</button>
+        </div>
+      </div>
+      <div class="st-tpl-gallery" id="stDashTemplateGrid"></div>
+    </section>
+
+    <section class="st-dash-note">
+      <strong>Free Online Templates Tip:</strong> Niche Canva/Freepik templates license ki wajah se automatic pull nahi kiye ja sakte.
+      Is studio mein sab built-in editable templates bina kisi copyright risk ke chalte hain — aur Editor ke <em>BG / Online</em> tab se
+      aap Pexels/Unsplash/Pixabay ke direct HTTPS image links ya apna online <code>templates.json</code> feed bhi load kar sakte hain.
+    </section>
+  </main>
+
+  <!-- VIEW 2: PHOTO & TEMPLATE EDITOR -->
+  <div id="stEditor" class="st-editor-shell" hidden>
+
+    <!-- Left Navigation + Tool Panel -->
+    <aside class="st-left-rail">
+      <nav class="st-tab-nav" id="stTabNav" aria-label="Editor tools">
+        <button type="button" class="st-tab-btn active" data-tab="templates"><span>🗂</span><small>Templates</small></button>
+        <button type="button" class="st-tab-btn" data-tab="uploads"><span>📤</span><small>Uploads</small></button>
+        <button type="button" class="st-tab-btn" data-tab="text"><span>T</span><small>Text</small></button>
+        <button type="button" class="st-tab-btn" data-tab="elements"><span>◈</span><small>Elements</small></button>
+        <button type="button" class="st-tab-btn" data-tab="bg"><span>🌐</span><small>BG/Online</small></button>
+        <button type="button" class="st-tab-btn" data-tab="effects"><span>✨</span><small>Effects</small></button>
+        <button type="button" class="st-tab-btn" data-tab="ai"><span>✦</span><small>AI Tools</small></button>
+        <button type="button" class="st-tab-btn st-mobile-only" data-tab="props"><span>⚙</span><small>Edit</small></button>
+        <button type="button" class="st-tab-btn st-mobile-only" data-tab="layers"><span>☰</span><small>Layers</small></button>
+      </nav>
+
+      <div class="st-panel" id="stLeftPanel">
+
+        <!-- Templates Tab -->
+        <div class="st-pane active" data-pane="templates">
+          <h3>Templates</h3>
+          <input type="search" id="stTplSearch" class="st-input" placeholder="Search wedding, birthday...">
+          <div class="st-mini-filters" id="stTplFilters">
+            <button type="button" class="st-chip active" data-tcat="all">All</button>
+            <button type="button" class="st-chip" data-tcat="wedding">Wedding</button>
+            <button type="button" class="st-chip" data-tcat="birthday">Birthday</button>
+            <button type="button" class="st-chip" data-tcat="anniversary">Anniv.</button>
+            <button type="button" class="st-chip" data-tcat="festival">Festival</button>
+            <button type="button" class="st-chip" data-tcat="business">Business</button>
+            <button type="button" class="st-chip" data-tcat="social">Social</button>
+            <button type="button" class="st-chip" data-tcat="youtube">YouTube</button>
+          </div>
+          <div id="stSideTemplateList" class="st-side-tpl-list"></div>
+
+          <hr class="st-divider">
+          <label class="st-label" for="stSizePreset">Canvas Size (1080p HD)</label>
+          <div class="st-row">
+            <select id="stSizePreset" class="st-input">
+              <option value="1080x1080">Square Post (1080×1080)</option>
+              <option value="1080x1350">Portrait Card (1080×1350)</option>
+              <option value="1080x1920">Story / Reel (1080×1920)</option>
+              <option value="1280x720">YouTube Thumb (1280×720)</option>
+              <option value="1920x1080">Full HD Banner (1920×1080)</option>
+            </select>
+            <button type="button" class="st-outline-btn" id="stApplySizeBtn">Set</button>
+          </div>
+        </div>
+
+        <!-- Uploads Tab -->
+        <div class="st-pane" data-pane="uploads">
+          <h3>Photo Uploads</h3>
+          <p class="st-help">Device se photo chuno ya seedha beech wale canvas par drag &amp; drop karo.</p>
+
+          <label class="st-upload-box">
+            <input type="file" id="stFileInput" accept="image/*" hidden>
+            <strong>+ Photo Upload (Normal Layer)</strong>
+            <span>JPG, PNG, WebP</span>
+          </label>
+
+          <label class="st-upload-box st-upload-accent">
+            <input type="file" id="stFramePhotoInput" accept="image/*" hidden>
+            <strong>+ Template Frame Mein Photo Lagao</strong>
+            <span>Circle / Card slot mein auto-fit</span>
+          </label>
+
+          <hr class="st-divider">
+          <h4>Project File (.json)</h4>
+          <div class="st-row-stack">
+            <button type="button" class="st-outline-btn" id="stExportJsonBtn">Export Editable Project (.json)</button>
+            <label class="st-outline-btn st-center-label">
+              <input type="file" id="stImportJsonInput" accept=".json,application/json" hidden>
+              Open Project (.json)
+            </label>
+          </div>
+        </div>
+
+        <!-- Text Tab -->
+        <div class="st-pane" data-pane="text">
+          <h3>Add Text</h3>
+          <div class="st-row-stack">
+            <button type="button" class="st-primary-btn" id="stAddHeading">+ Add Heading</button>
+            <button type="button" class="st-outline-btn" id="stAddSubheading">+ Add Subheading</button>
+            <button type="button" class="st-outline-btn" id="stAddBody">+ Add Body Text</button>
+            <button type="button" class="st-outline-btn" id="stAddHindiText">+ हिंदी टेक्स्ट जोड़ें</button>
+          </div>
+          <p class="st-help" style="margin-top:12px;">
+            Canvas par kisi bhi text par double-tap / double-click karke seedha type aur edit kar sakte ho.
+          </p>
+        </div>
+
+        <!-- Elements & Stickers Tab -->
+        <div class="st-pane" data-pane="elements">
+          <h3>Shapes</h3>
+          <div class="st-shape-grid">
+            <button type="button" class="st-mini-btn" data-shape="rect">▭ Box</button>
+            <button type="button" class="st-mini-btn" data-shape="rounded">▢ Rounded</button>
+            <button type="button" class="st-mini-btn" data-shape="circle">● Circle</button>
+            <button type="button" class="st-mini-btn" data-shape="triangle">▲ Triangle</button>
+            <button type="button" class="st-mini-btn" data-shape="line">― Line</button>
+            <button type="button" class="st-mini-btn" data-shape="badge">⬭ Pill</button>
+          </div>
+
+          <h3 style="margin-top:16px;">Stickers</h3>
+          <div class="st-sticker-grid" id="stStickerGrid"></div>
+        </div>
+
+        <!-- Background & Online Loader Tab -->
+        <div class="st-pane" data-pane="bg">
+          <h3>Background Color</h3>
+          <div class="st-swatch-grid" id="stBgSwatches"></div>
+          <div class="st-row" style="margin-top:10px;">
+            <input type="color" id="stBgColorPicker" value="#0a0d1a" aria-label="Pick background color">
+            <button type="button" class="st-outline-btn" id="stApplyBgColor">Apply Color</button>
+          </div>
+
+          <hr class="st-divider">
+          <h3>Online Image URL (No Download)</h3>
+          <p class="st-help">Pexels/Unsplash/Pixabay ya apni site ki direct HTTPS image URL paste karein:</p>
+          <input type="url" id="stOnlineImgUrl" class="st-input" placeholder="https://example.com/photo.jpg">
+          <div class="st-row" style="margin-top:8px;">
+            <button type="button" class="st-outline-btn" id="stAddOnlineBg">Set as BG</button>
+            <button type="button" class="st-primary-btn" id="stAddOnlineImg">Add Layer</button>
+          </div>
+          <p class="st-help st-warn">Note: Kuch websites external canvas export (CORS) block karti hain — agar download fail ho to photo download karke Uploads tab se lagao.</p>
+
+          <hr class="st-divider">
+          <h3>Online Template Feed (.json)</h3>
+          <p class="st-help">Apni GitHub/HTTPS <code>templates.json</code> URL se naye templates automatic load karein:</p>
+          <input type="url" id="stOnlineJsonUrl" class="st-input" placeholder="https://bhupihstudio.xyz/templates.json">
+          <button type="button" class="st-outline-btn" id="stLoadJsonFeedBtn" style="width:100%; margin-top:8px;">Load Online Templates</button>
+
+          <hr class="st-divider">
+          <h3>Free Stock Photo Search</h3>
+          <p class="st-help" id="stStockStatus">Live API search ke liye Cloudflare Worker proxy connect karna hota hai (key frontend mein safe nahi hoti). Tab tak in free sites se image khol kar link ya download use karein:</p>
+          <div class="st-stock-links">
+            <a href="https://www.pexels.com/search/wedding%20background/" target="_blank" rel="noopener noreferrer">Pexels ↗</a>
+            <a href="https://unsplash.com/s/photos/indian-wedding" target="_blank" rel="noopener noreferrer">Unsplash ↗</a>
+            <a href="https://pixabay.com/images/search/wedding%20frame/" target="_blank" rel="noopener noreferrer">Pixabay ↗</a>
+            <a href="https://www.svgrepo.com/" target="_blank" rel="noopener noreferrer">SVGRepo ↗</a>
+          </div>
+          <div class="st-row" style="margin-top:10px;">
+            <input type="search" id="stStockQuery" class="st-input" placeholder="Search stock (requires proxy)...">
+            <button type="button" class="st-outline-btn" id="stStockSearchBtn">Go</button>
+          </div>
+          <div id="stStockResults" class="st-stock-results"></div>
+        </div>
+
+        <!-- Effects & Filters Tab -->
+        <div class="st-pane" data-pane="effects">
+          <h3>Photo Filters &amp; Crop</h3>
+          <p class="st-help">Pehle canvas par koi <strong>photo select</strong> karein, phir filter ya crop lagayein.</p>
+
+          <div class="st-preset-grid" id="stFilterPresets">
+            <button type="button" class="st-mini-btn" data-preset="normal">Normal</button>
+            <button type="button" class="st-mini-btn" data-preset="vivid">Vivid</button>
+            <button type="button" class="st-mini-btn" data-preset="warm">Warm</button>
+            <button type="button" class="st-mini-btn" data-preset="bw">B&amp;W</button>
+            <button type="button" class="st-mini-btn" data-preset="moody">Moody</button>
+            <button type="button" class="st-mini-btn" data-preset="glow">Soft</button>
+          </div>
+
+          <div class="st-slider-group">
+            <label>Brightness <span id="stValBright">0</span></label>
+            <input type="range" id="stFilterBright" min="-1" max="1" step="0.05" value="0">
+          </div>
+          <div class="st-slider-group">
+            <label>Contrast <span id="stValContrast">0</span></label>
+            <input type="range" id="stFilterContrast" min="-1" max="1" step="0.05" value="0">
+          </div>
+          <div class="st-slider-group">
+            <label>Saturation <span id="stValSat">0</span></label>
+            <input type="range" id="stFilterSat" min="-1" max="1" step="0.05" value="0">
+          </div>
+          <div class="st-slider-group">
+            <label>Blur <span id="stValBlur">0</span></label>
+            <input type="range" id="stFilterBlur" min="0" max="0.5" step="0.02" value="0">
+          </div>
+
+          <hr class="st-divider">
+          <h3>Crop Selected Photo</h3>
+          <div class="st-row">
+            <button type="button" class="st-outline-btn" id="stStartCropBtn">Start Crop</button>
+            <button type="button" class="st-primary-btn" id="stApplyCropBtn" hidden>Apply Crop</button>
+            <button type="button" class="st-outline-btn" id="stCancelCropBtn" hidden>Cancel</button>
+          </div>
+          <button type="button" class="st-outline-btn" id="stResetCropBtn" style="width:100%; margin-top:8px;">Reset Image Filters</button>
+        </div>
+
+        <!-- AI Tools Tab (Honest Setup UI — Zero Fake AI) -->
+        <div class="st-pane" data-pane="ai">
+          <h3>AI Creative Tools</h3>
+          <div class="st-ai-status" id="stAiStatusBox">
+            <strong>Backend API Connected: NO</strong>
+            <p>
+              Security ke liye koi secret API key frontend JavaScript mein nahi daali gayi hai.
+              Real AI chalane ke liye <code>studio.js</code> ke <code>STUDIO_CONFIG.aiProxyUrl</code> mein apna Cloudflare Worker / serverless URL lagayein.
+            </p>
+          </div>
+
+          <label class="st-label" for="stAiToolSelect">Tool Chuno</label>
+          <select id="stAiToolSelect" class="st-input">
+            <option value="remove-bg">AI Background Remover</option>
+            <option value="generate-image">AI Image Generator</option>
+            <option value="enhance">AI Photo Enhancer</option>
+            <option value="change-bg">AI Background Changer</option>
+            <option value="poster">AI Poster / Invitation Design</option>
+            <option value="object-remove">AI Object Removal</option>
+          </select>
+
+          <label class="st-label" for="stAiPrompt" style="margin-top:10px;">Prompt / Description</label>
+          <textarea id="stAiPrompt" class="st-input" rows="3" placeholder="Jaise: Royal gold wedding background with roses and warm lights..."></textarea>
+
+          <button type="button" class="st-primary-btn" id="stAiRunBtn" style="width:100%; margin-top:10px;">Run AI Tool</button>
+          <div id="stAiOutput" class="st-ai-output"></div>
+        </div>
+
+        <!-- Mobile-only cloned slots populated by JS -->
+        <div class="st-pane st-mobile-only" data-pane="props" id="stMobilePropsHost"></div>
+        <div class="st-pane st-mobile-only" data-pane="layers" id="stMobileLayersHost"></div>
+      </div>
+    </aside>
+
+    <!-- Center Editable Canvas -->
+    <main class="st-canvas-area" id="stCanvasArea">
+      <div class="st-canvas-meta">
+        <span id="stCanvasLabel">1080 × 1350 px</span>
+        <span id="stSelectionLabel">Ready — kisi object ko tap karein</span>
+      </div>
+      <div class="st-canvas-shell" id="stCanvasDropZone">
+        <canvas id="stCanvas"></canvas>
+      </div>
+      <p class="st-canvas-hint">Tip: Image drag-drop kar sakte ho • Text double-tap karke edit karein • Frame mein photo Uploads tab se dalein</p>
+    </main>
+
+    <!-- Right Properties & Layers Sidebar (Desktop) -->
+    <aside class="st-right-rail" id="stRightRail">
+      <div id="stPropsBlock" class="st-side-block">
+        <h3>Properties</h3>
+        <div id="stNoSelection" class="st-help">Kisi bhi text, shape ya photo ko select karein.</div>
+
+        <div id="stSelectionControls" hidden>
+          <div class="st-transform-grid">
+            <button type="button" class="st-mini-btn" id="stFlipX">Flip H</button>
+            <button type="button" class="st-mini-btn" id="stFlipY">Flip V</button>
+            <button type="button" class="st-mini-btn" id="stRotateLeft">↺ -15°</button>
+            <button type="button" class="st-mini-btn" id="stRotateRight">↻ +15°</button>
+            <button type="button" class="st-mini-btn" id="stCenterObj">Center</button>
+            <button type="button" class="st-mini-btn" id="stDuplicateObj">Copy</button>
+          </div>
+
+          <div class="st-slider-group">
+            <label>Opacity <span id="stValOpacity">100%</span></label>
+            <input type="range" id="stPropOpacity" min="0.1" max="1" step="0.05" value="1">
+          </div>
+
+          <div class="st-row">
+            <label class="st-label-inline">Color</label>
+            <input type="color" id="stPropFill" value="#ffffff">
+          </div>
+
+          <!-- Text-only controls -->
+          <div id="stTextControls" hidden>
+            <hr class="st-divider">
+            <label class="st-label" for="stPropFont">Font Family</label>
+            <select id="stPropFont" class="st-input">
+              <option value="Inter">Inter (Modern)</option>
+              <option value="Poppins">Poppins (Bold Clean)</option>
+              <option value="Playfair Display">Playfair Display (Royal)</option>
+              <option value="Cinzel">Cinzel (Wedding Classic)</option>
+              <option value="Dancing Script">Dancing Script (Stylish)</option>
+              <option value="Noto Sans Devanagari">Noto Sans (हिंदी)</option>
+            </select>
+
+            <div class="st-slider-group" style="margin-top:8px;">
+              <label>Font Size <span id="stValFontSize">48px</span></label>
+              <input type="range" id="stPropFontSize" min="16" max="160" step="2" value="48">
+            </div>
+
+            <div class="st-transform-grid">
+              <button type="button" class="st-mini-btn" id="stTextBold"><b>B</b></button>
+              <button type="button" class="st-mini-btn" id="stTextItalic"><i>I</i></button>
+              <button type="button" class="st-mini-btn" id="stAlignLeft">Left</button>
+              <button type="button" class="st-mini-btn" id="stAlignCenter">Center</button>
+              <button type="button" class="st-mini-btn" id="stAlignRight">Right</button>
+              <button type="button" class="st-mini-btn" id="stTextGlow">Glow</button>
+            </div>
+          </div>
+
+          <div class="st-row" style="margin-top:12px;">
+            <button type="button" class="st-outline-btn" id="stPropLock">🔒 Lock</button>
+            <button type="button" class="st-danger-btn" id="stPropDelete">🗑 Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stLayersBlock" class="st-side-block">
+        <h3>Layers</h3>
+        <div id="stLayerList" class="st-layer-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Preview Lightbox -->
+  <div id="stPreviewModal" class="st-modal" hidden>
+    <div class="st-modal-dialog">
+      <div class="st-modal-head">
+        <h3>Full 1080p Preview</h3>
+        <button type="button" class="st-icon-btn" id="stClosePreview">✕</button>
+      </div>
+      <div class="st-modal-body">
+        <img id="stPreviewImg" src="" alt="Design Preview">
+      </div>
+    </div>
+  </div>
+
+  <!-- Fabric.js 5.3.1 (Stable Canvas Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="studio.js?v=1"></script>
+</body>
+</html>
