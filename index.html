@@ -181,7 +181,46 @@
 
       </div>
     </div>
+<!-- BhupihStudio YouTube Video & Song Player -->
+<div class="bh-yt-wrapper">
+  <div class="bh-yt-card">
+    <div class="bh-yt-head">
+      <h3 class="bh-yt-title">YouTube Video &amp; Song Player</h3>
+      <span class="bh-yt-badge">Online Play</span>
+    </div>
 
+    <div class="bh-yt-screen">
+      <div id="bh-yt-placeholder" class="bh-yt-placeholder">
+        Neeche koi bhi YouTube video, song, Short ya playlist link paste karke <strong>Play</strong> dabao.
+      </div>
+      <iframe
+        id="bh-yt-frame"
+        style="display:none;"
+        title="YouTube video player"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="bh-yt-controls">
+      <input
+        id="bh-yt-input"
+        class="bh-yt-input"
+        type="url"
+        placeholder="YouTube link yahan paste karo...">
+      <div class="bh-yt-btn-group">
+        <button id="bh-yt-play-btn" class="bh-yt-btn bh-yt-play" type="button">Play</button>
+        <button id="bh-yt-clear-btn" class="bh-yt-btn bh-yt-clear" type="button">Clear</button>
+      </div>
+    </div>
+
+    <p id="bh-yt-msg" class="bh-yt-note">
+      YouTube app mein <strong>Share &rarr; Copy link</strong> karke upar paste karo aur Play dabao.
+    </p>
+  </div>
+</div>
     <!-- 4 EDITABLE PARAGRAPH CARDS -->
     <div class="people-notes-grid">
 
